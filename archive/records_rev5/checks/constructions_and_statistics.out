@@ -1,0 +1,39 @@
+== rank bound  rk_p >= S_k(n)-S_k(n/2)-sum_{j<k}S_j(n)
+300 3 bound -20 distinct-row bound 7 true rank 10 OK
+300 7 bound -128 distinct-row bound -31 true rank 3 OK
+300 5 bound -180 distinct-row bound -13 true rank 10 OK
+1000 3 bound -25 distinct-row bound 48 true rank 59 OK
+1000 7 bound -382 distinct-row bound -85 true rank 15 OK
+1000 5 bound -579 distinct-row bound -67 true rank 33 OK
+2000 3 bound -28 distinct-row bound - true rank 129 OK
+2000 7 bound -699 distinct-row bound - true rank 26 OK
+2000 5 bound -1138 distinct-row bound - true rank 52 OK
+3000 3 bound -29 distinct-row bound - true rank 207 OK
+3000 7 bound -992 distinct-row bound - true rank 42 OK
+3000 5 bound -1686 distinct-row bound - true rank 89 OK
+== core grid modes, explicit sparse multiplication by M_n over Z (mod p)
+2600 3 primes,modes,kernel: (4, 1, True)
+10000 3 primes,modes,kernel: (6, 4, True)
+1000000 3 primes,modes,kernel: (42, 400, True)
+1000000 7 primes,modes,kernel: (3, 0, None)
+100000000 7 primes,modes,kernel: (17, 100, True)
+100000000 5 primes,modes,kernel: (2, 0, None)
+10000000000 5 primes,modes,kernel: (9, 2, True)
+1000000000000 31 primes,modes,kernel: (7, 0, None)
+1000000000000000 31 primes,modes,kernel: (18, 108, True)
+== p=2 grid
+10000 0
+100000 0
+1000000 12 True
+9000000 100 True
+== stats
+19: vs Wood 0.9472299169534439 0.004651327474904918
+13 79 vs W 0.6844 vs 0.90 0.2749
+17 82 vs W 0.2432 vs 0.90 0.01623
+19 73 vs W 0.0047 vs 0.90 0.35974
+23 78 vs W 0.1835 vs 0.90 0.46938
+29 82 vs W 1.0 vs 0.90 0.01623
+31 83 vs W 0.5289 vs 0.90 0.00293
+== no-detQ counterexample; signs
+[1, 0]
+[0, 0]

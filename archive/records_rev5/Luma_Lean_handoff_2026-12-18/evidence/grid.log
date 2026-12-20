@@ -1,0 +1,26 @@
+Rev4Core/ReviewGrid.lean:28:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Rev4Core/ReviewGrid.lean:29:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Rev4Core/ReviewGrid.lean:23:0: warning: automatically included section variable(s) unused in theorem `ReviewGrid.weight_inner`:
+  [DecidableEq I]
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Rev4Core/ReviewGrid.lean:72:0: warning: automatically included section variable(s) unused in theorem `ReviewGrid.grid_bound`:
+  [Fintype ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ReviewGrid.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewGrid.grid_bound_embed' depends on axioms: [propext, Classical.choice, Quot.sound]

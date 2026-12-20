@@ -1,0 +1,3 @@
+fails 0 cases where full (r-1) split fails 155 of 400
+{'q': 390, 'q_ns': 149, 'q_d0': 5, 'q_d0_ns': 5, 'both': 385, 'both_ns': 144, 'comp_bad': 0}
+infinite example [[1,1],[1,1]]: coker S diag [0, 1]  Q=[2], D=[0]

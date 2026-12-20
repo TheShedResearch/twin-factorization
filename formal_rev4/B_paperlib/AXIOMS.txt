@@ -1,0 +1,6 @@
+Rev4B/Axioms.lean:3:0: 'TwinSplit.splits_iff_nonempty_equiv_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rev4B/Axioms.lean:4:0: 'Module.exists_section_of_linearEquiv_prod_of_isFiniteLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rev4B/Axioms.lean:5:0: 'Rev4.two_primes_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rev4B/Axioms.lean:6:0: 'PaperLib.NumberTheory.card_dyadicPrimes_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rev4B/Axioms.lean:7:0: 'Rev4.three_dvd_gm_of_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rev4B/Axioms.lean:8:0: 'DivGraph.three_dvd_gm' depends on axioms: [propext, Classical.choice, Quot.sound]

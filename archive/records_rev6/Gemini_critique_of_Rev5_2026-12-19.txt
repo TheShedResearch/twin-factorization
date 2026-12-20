@@ -1,0 +1,250 @@
+Verdict: Not Ready for Publication (Major Revision / Quarantine Required)
+Revision5.pdf is unusually candid about its AI-assisted workflow, failed pre-registered conjectures, and software bugs, and the core arithmetic-graph intuition—especially prime-swap/twin structure on 
+𝐷
+𝑛
+D 
+n
+​
+  and the falsification of Cohen–Lenstra/Wood-law expectations for the residual—is worth investigating. However, as a frozen review candidate, it fails standard peer-review bars on proof completeness, typesetting/OCR integrity, unverified claims, and epistemic auditability.   
+Revision5.pdf
+
+1. Mathematical & Logical Objections (Reviewer-2 Level)
+Unverified quotient/embedding claims in Theorem 4.2: The theorem states an exact-in-the-middle sequence 
+⨁
+𝑚
+:
+𝑟
+𝑚
+(
+𝑛
+)
+≥
+1
+coker
+⁡
+(
+𝐺
+𝑚
+)
+𝑟
+𝑚
+(
+𝑛
+)
+−
+1
+↪
+𝐾
+(
+𝐷
+𝑛
+)
+→
+𝑅
+𝑛
+⨁ 
+m:r 
+m
+​
+ (n)≥1
+​
+ coker(G 
+m
+​
+ ) 
+r 
+m
+​
+ (n)−1
+ ↪K(D 
+n
+​
+ )→R 
+n
+​
+  and a determinant formula 
+𝜏
+(
+𝐷
+𝑛
+)
+=
+∏
+𝑔
+𝑚
+𝑟
+𝑚
+(
+𝑛
+)
+−
+1
+det
+⁡
+𝑄
+𝑛
+τ(D 
+n
+​
+ )=∏g 
+m
+r 
+m
+​
+ (n)−1
+​
+ detQ 
+n
+​
+ , yet the author's own formalization audit notes that the quotient 
+𝑅
+𝑛
+R 
+n
+​
+ , automorphism claim, and determinant formula are not formalized. In general, passing from unimodular block reductions on 
+𝑀
+𝑛
+M 
+n
+​
+  to exact cokernel sequences requires careful tracking of torsion/index and reduction conventions (cf. Remark 3.4(i) on Laplacian reductions).
+
+Hand-wavy reduction nesting in Sections 3 & 5: Remark 3.4(ii) rightly warns that iterated twin reductions only yield a filtration and can violate rank bounds, yet Sections 5 and 8 still lean heavily on nested/iterated reductions. Theorem 5.3's proof of eventual divisibility / 
+𝑝
+p-rank growth sketches an inductive chain 
+𝑎
+𝑖
+a 
+i
+​
+  with two primes in 
+(
+𝑎
+𝑖
+/
+(
+𝑎
+𝑖
++
+1
++
+1
+)
+,
+𝑎
+𝑖
+/
+𝑎
+𝑖
++
+1
+]
+(a 
+i
+​
+ /(a 
+i+1
+​
+ +1),a 
+i
+​
+ /a 
+i+1
+​
+ ] and claims corank_p G_{a_0} >= 1 without fully verifying how the weight updates interact with the reduced-matrix conventions across every step.
+
+Asymmetric/transpose check in Theorem 3.9(c) & Section 3 proofs: Theorem 3.3 uses 
+𝑟
+𝐹
+rF and 
+𝐸
+E in 
+𝑄
+Q, whereas the 
+𝑍
+(
+𝑝
+)
+Z 
+(p)
+​
+ -decomposition in Theorem 3.9(c) writes 
+(
+𝐴
+𝑟
+𝐸
+𝐹
+𝐵
++
+(
+𝑟
+−
+1
+)
+𝑊
+)
+( 
+A
+F
+​
+  
+rE
+B+(r−1)W
+​
+ ). Even if equivalent up to transpose/conjugation in the intended setting, a referee will demand an explicit verification rather than a one-line assertion.
+
+Asymptotic vs. finite-range disconnect (Sections 5, 6, 9): Several headline bounds are asymptotic or late-onset (e.g., Remark 6.3 notes the 
+𝑝
+=
+19
+p=19 construction in Theorem 6.1 only kicks in around 
+𝑛
+≈
+10
+70
+n≈10 
+70
+ , while empirical data stops at 
+𝑛
+≤
+2600
+n≤2600). Mixing finite-sample diagnostics with asymptotic refutations is fine only if every table/claim cleanly separates proved finite inequalities from regimes where the bound is negative or vacuous.
+
+Circular / non-blind consistency checks: Section 9's check of Corollary 3.11 uses data computed before the corollary existed (119 non-split pairs out of 144 permitted, 0 violations) and explicitly notes it is not a blind test. Likewise, the pre-registration ledger in Appendix A lacks independent timestamps, so SHA-256 hashes do not certify when predictions were frozen.
+
+
+Revision5.pdf
+2. Presentation, OCR, and Typographical Defects
+A human referee will flag the production quality immediately—several passages read like damaged PDF/OCR extraction rather than a frozen submission:
+
+Location	Defect observed	Impact
+Abstract & §1	Missing arrow in coker S coker Q; in D_{n_1}; missing period after 2^k - 1	Breaks readability of main claims
+§2	Garbled sequence so 91, 98 1,5, ...; missing conjunction in r_m(n) definition	Corrupts core definitions
+§3	Unclosed paren in Lemma 3.1 proof; \tilde{W} typo in Thm. 3.3; corrupted coker S \cong ... -2coker K in Thm. 3.5; garbled matrix in Remark 3.4(ii)	Obscures algebraic identities
+§4–§6	Garbled Cor. 4.3 (\eta/3, rank3); OCR artifacts in Lemma 5.1 (\dagger x) and Thm. 6.1 (the row of  gives 0)	Undermines line-by-line checking
+§7–§8 (Tables 1–2)	Merged/shifted columns, missing units (9.4 missing x), blank FLINT cell for divisor n=5000	Prevents independent table audit
+3. Provenance, Citations, and Scope Risks
+Heavy AI authorship & "independent" review framing: The paper credits two LLMs with formulating proofs, writing code, running experiments, and conducting "independent adversarial originality audits," while listing a long exclusion list of theorems not in Lean. In peer review, LLM-to-LLM audits do not substitute for human verification or external refereeing.
+
+Fragile external citations: References [7] and [8] are non-peer-reviewed AIRR preprints from December 2026, and the paper notes MathSciNet was not searched (only OEIS and zbMATH Open). Claims of novelty or priority should be strictly scoped to verified literature.
+
+Software/benchmark caveats: Pure-Python reduction carries up to 
+8
+×
+8× RSS overhead, archived scripts assume original directory layouts, and some benchmark logs stored digit counts rather than equality certificates.
+
+
+Revision5.pdf
+4. Concrete Revision Checklist Before Resubmission
+Recompile from clean LaTeX source (no OCR/PDF round-trip): Fix every broken formula, table, and cross-reference, and run a standalone sanity script on all small-
+𝑛
+n identities (including Remark 3.4(ii), Theorem 3.9(c), Proposition 6.4, and Tables 1–2).
+
+Partition the manuscript by evidentiary status: Group results into (a) Lean-verified with exact statement correspondence, (b) hand-proved & numerically checked on finite ranges, and (c) heuristic/exploratory observations.
+
+Tighten the theorem statements: Explicitly record all invertibility/coprimality, finiteness, and connectedness hypotheses in the statements themselves (not just remarks), and state exact 
+𝑛
+n-ranges for every corollary.
+
+Harden reproducibility: Ship a self-contained script that outputs exact integer/SNF equality certificates (not just digit counts) and clearly separates algorithmic speedups from FLINT baselines.

@@ -1,0 +1,255 @@
+diff -ru ../../rev/r4/divjac/README.md divjac/README.md
+--- ../../rev/r4/divjac/README.md	2026-12-06 17:19:25.000000000 -0500
++++ divjac/README.md	2026-12-18 20:03:44.829748984 -0500
+@@ -1,6 +1,6 @@
+ # divjac — Jacobians (sandpile groups) of divisibility graphs
+ 
+-Companion software to *Twin factorization and Mersenne torsion in Jacobians of divisibility graphs* (paper/divjac.pdf).
++Companion software to *Twin factorization and the critical groups of divisibility graphs* (paper/divjac.pdf).
+ 
+ ## Install
+     pip install -e .            # needs numpy, sympy, python-flint
+@@ -30,3 +30,7 @@
+ 
+ ## Limits
+ Pure-Python reduction: up to ~8x FLINT's memory on dense graphs. Block twins must be supplied (automatic detection only for vertex twins).
++
++Group reports (`split_report`) use one simultaneous level of twins and need a nonsingular matrix. Nested passes of
++`twin_reduce` are valid for determinants; their kernels form a filtration, not a direct sum (`Reduction.levels`).
++Supplied block families must be uncoupled (W = 0). Coupled blocks are covered by the theorem but not by this code.
+diff -ru ../../rev/r4/divjac/divjac/__init__.py divjac/divjac/__init__.py
+--- ../../rev/r4/divjac/divjac/__init__.py	2026-12-06 17:19:25.000000000 -0500
++++ divjac/divjac/__init__.py	2026-12-18 20:03:44.829608019 -0500
+@@ -7,5 +7,5 @@
+   invariants  determinant, p-rank, invariant factors (FLINT)
+   splitting   exact splitting test (Miyata) and the gcd criterion
+ """
+-__version__ = "1.0.0"
++__version__ = "1.1.0"
+ from .twinreduce import twin_reduce, Reduction
+diff -ru ../../rev/r4/divjac/divjac/__main__.py divjac/divjac/__main__.py
+--- ../../rev/r4/divjac/divjac/__main__.py	2026-12-06 17:19:25.000000000 -0500
++++ divjac/divjac/__main__.py	2026-12-18 20:25:20.357268518 -0500
+@@ -1,4 +1,4 @@
+-import argparse, json, time
++import argparse, hashlib, json, time
+ from . import graphs, fibres
+ from .twinreduce import twin_reduce
+ from .invariants import det, corank_p, reduction_det
+@@ -19,7 +19,8 @@
+         if a.direct: out["tau"] = abs(det(M))
+         else:
+             red = twin_reduce(M, families=fam); out["reduced_size"] = len(red.Q); out["tau"] = abs(reduction_det(red))
+-        out["tau_digits"] = len(str(out.pop("tau")))
++        digits = str(out.pop("tau")); out["tau_digits"] = len(digits)
++        out["tau_sha256"] = hashlib.sha256(digits.encode()).hexdigest()   # compare with --direct
+     elif a.command == "ranks":
+         out["ranks"] = {p: corank_p(M, p) for p in map(int, a.primes.split(","))}
+     else:
+Only in ../../rev/r4/divjac/divjac: __pycache__
+diff -ru ../../rev/r4/divjac/divjac/splitting.py divjac/divjac/splitting.py
+--- ../../rev/r4/divjac/divjac/splitting.py	2026-12-06 17:19:25.000000000 -0500
++++ divjac/divjac/splitting.py	2026-12-18 20:03:44.829497722 -0500
+@@ -7,10 +7,18 @@
+     Hence the extension can fail to split at p only if some family has p | r and p | |coker(B-W)| (and p | |R|).
+ """
+ from math import gcd, prod
+-from sympy import factorint
++from sympy import factorint, isprime
+ from .twinreduce import twin_reduce
+ from .invariants import invariant_factors, det
+ 
++def _normal_form(lst):
++    """Invariant factors (> 1, sorted) of the direct sum of the cyclic groups Z/x, x in lst."""
++    out = [int(x) for x in lst if x > 1]
++    for i in range(len(out)):
++        for j in range(i + 1, len(out)):
++            h = gcd(out[i], out[j]); out[i], out[j] = h, out[i] // h * out[j]
++    return sorted(x for x in out if x > 1)
++
+ def _vals(lst, p):
+     out = []
+     for x in lst:
+@@ -29,15 +37,34 @@
+     return bad
+ 
+ def split_report(M, families=None, vertex_twins=False):
+-    red = twin_reduce(M, families=families, vertex_twins=vertex_twins)
++    """Exact test: does 0 -> Sub -> coker M -> coker Q -> 0 split?  (Miyata: iff coker M = Sub (+) coker Q.)
++
++    Exactly one SIMULTANEOUS level of twins is used, because only then is Sub the direct sum of the factors:
++    the supplied families, or (vertex_twins=True, no families) one pass of vertex twins of M itself.
++    Nested passes give a filtration, and flattening them can name a subgroup that does not exist.
++    M must be nonsingular; then Q and all factors are nonsingular too.
++    """
++    if families and vertex_twins:
++        raise ValueError("group reports use one simultaneous level: give families or vertex_twins=True, not both")
++    if det(M) == 0:
++        raise ValueError("singular matrix: the finite-group report needs det M != 0 (use a reduced Laplacian)")
++    red = twin_reduce(M, families=families, vertex_twins=vertex_twins, max_passes=1)
++    assert not red.nested
+     K = invariant_factors(M)
+     sub = [x for B, mult in red.factors for x in invariant_factors(B) * mult]
+     R = invariant_factors(red.Q)
+     g = gcd(prod(sub) if sub else 1, prod(R) if R else 1)
+-    primes = list(factorint(g, limit=10**7)) if g > 1 else []
++    # exact decision, independent of any factorization
++    split = K == _normal_form(sub + R)
++    keys = list(factorint(g, limit=10**7)) if g > 1 else []
++    primes = [p for p in keys if isprime(p)]
++    unfactored = [p for p in keys if not isprime(p)]
+     bad = {}
+     for p in primes:
+         k, s = _vals(K, p), sorted(_vals(sub, p) + _vals(R, p))
++        if len(_vals(sub, p)) > len(k):
++            raise AssertionError(f"internal error: reported subgroup has larger {p}-rank than the group")
+         if k != s: bad[p] = {"K": k, "Sub+R": s, "Sub": _vals(sub, p), "R": _vals(R, p)}
+     permitted = localization_bad_primes(red.factors, primes)
+-    return {"split": not bad, "gcd": g, "nonsplit": bad, "permitted_by_localization": sorted(permitted)}
++    return {"split": split, "gcd": g, "nonsplit": bad, "permitted_by_localization": sorted(permitted),
++            "unfactored": unfactored}
+diff -ru ../../rev/r4/divjac/divjac/twinreduce.py divjac/divjac/twinreduce.py
+--- ../../rev/r4/divjac/divjac/twinreduce.py	2026-12-06 17:19:25.000000000 -0500
++++ divjac/divjac/twinreduce.py	2026-12-18 20:25:20.356997362 -0500
+@@ -1,9 +1,16 @@
+ """TwinReduce — theorems T-F / T-F'.
+ 
++Conditions: the determinant identity and the similarity behind it hold for every integer S. The exact sequence needs
++det Q != 0 (S = [[1,-1],[-1,1]] has coker S = Z, which does not contain coker(B-W) = Z/2).
++
++Nested passes: each pass is a reduction of the PREVIOUS quotient. The determinant identity survives any number of
++passes, but the kernels of successive passes only give a filtration of ker(coker S -> coker Q), not a direct sum.
++`Reduction.levels` keeps the passes apart; only a one-level reduction describes a direct-sum subgroup.
++
+ Let S have twin blocks F_1..F_r (identical diagonal block B, identical pairwise coupling W between twins, identical
+ row coupling F and column coupling E to the rest). Then, with Q = [[A, E], [r F, B + (r-1) W]],
+-    0 -> coker(B - W)^(r-1) -> coker(S) -> coker(Q) -> 0      (exact; need not split),
+-    det S = +- det(B - W)^(r-1) * det Q,
++    0 -> coker(B - W)^(r-1) -> coker(S) -> coker(Q) -> 0      (exact if det Q != 0; need not split),
++    det S = det(B - W)^(r-1) * det Q,
+     rank_p coker S = rank_p coker Q   whenever p does not divide det(B - W).
+ """
+ from collections import defaultdict
+@@ -12,8 +19,13 @@
+ @dataclass
+ class Reduction:
+     factors: list = field(default_factory=list)   # list of (matrix B-W as list of lists, multiplicity r-1)
++                                                  # FLAT list for determinants; not a subgroup list if nested
+     Q: list = field(default_factory=list)         # reduced matrix (list of lists)
+     kept: list = field(default_factory=list)      # original indices of the rows/cols of Q
++    levels: list = field(default_factory=list)    # factors grouped by pass; >1 entry = nested (filtration only)
++
++    @property
++    def nested(self): return len(self.levels) > 1
+ 
+ def _sparse(M):
+     n = len(M); R = [dict() for _ in range(n)]; C = [dict() for _ in range(n)]
+@@ -112,19 +124,26 @@
+ 
+ def twin_reduce(M, families=None, vertex_twins=True, max_passes=50, check=True):
+     """Exact twin reduction of an integer square matrix M (list of lists or numpy array).
+-    families: optional list of block-twin families (each a list of equally ordered index lists, mutually uncoupled)."""
++    families: optional list of block-twin families (each a list of equally ordered index lists, mutually
++    uncoupled, i.e. W = 0; a nonzero W is supported only for scalar vertex twins).
++    vertex_twins=True repeats vertex passes on successive quotients: use the result for determinants; for group
++    structure see splitting.split_report, which uses one simultaneous level only."""
+     M = [list(map(int, row)) for row in M]
+     R, C = _sparse(M); alive = set(range(len(M))); factors = []
+     if families:
+         families = [[[int(v) if hasattr(v, "__index__") and not isinstance(v, bool) else v for v in b] for b in fam] for fam in families]
+         _validate_families(families, len(M))
+-    if families: _block_reduce(R, C, alive, factors, families, check=check)
++    levels = []
++    if families:
++        _block_reduce(R, C, alive, factors, families, check=check); levels.append(list(factors))
+     if vertex_twins:
+         for _ in range(max_passes):
++            before = len(factors)
+             if not _vertex_pass(R, C, alive, factors): break
++            levels.append(factors[before:])
+     kept = sorted(alive); pos = {v: i for i, v in enumerate(kept)}
+     Q = [[0] * len(kept) for _ in kept]
+     for i in kept:
+         for j, v in R[i].items():
+             Q[pos[i]][pos[j]] = v
+-    return Reduction(factors, Q, kept)
++    return Reduction(factors, Q, kept, levels)
+diff -ru ../../rev/r4/divjac/pyproject.toml divjac/pyproject.toml
+--- ../../rev/r4/divjac/pyproject.toml	2026-12-06 17:19:25.000000000 -0500
++++ divjac/pyproject.toml	2026-12-18 20:39:21.191321117 -0500
+@@ -1,6 +1,6 @@
+ [project]
+ name = "divjac"
+-version = "1.0.0"  # frozen with review candidate Revision 2
++version = "1.1.0"  # frozen with review candidate Revision 5
+ description = "Twin factorization and Mersenne torsion for Jacobians (sandpile groups) of divisibility graphs"
+ requires-python = ">=3.10"
+ dependencies = ["numpy", "sympy", "python-flint>=0.6"]
+Only in divjac/scripts: reproduce.py
+diff -ru ../../rev/r4/divjac/tests/test_divjac.py divjac/tests/test_divjac.py
+--- ../../rev/r4/divjac/tests/test_divjac.py	2026-12-06 17:21:40.000000000 -0500
++++ divjac/tests/test_divjac.py	2026-12-18 20:03:55.460919084 -0500
+@@ -182,3 +182,63 @@
+                 K[c + i][c + j] = B[i][j] + (r - 1) * W[i][j]
+                 K[c + a + i][c + j] = W[i][j]; K[c + a + i][c + a + j] = BW[i][j]
+         assert _nt(invariant_factors(S)) == _nt(invariant_factors(_bd([BW] * (r - 2) + [K])))
++
++# --- Regression: nested reductions are not a direct sum (found by Luma, 2026-12-17; fixed in 1.1.0) ---
++LUMA_NESTED = [[4, 0, 1, 1], [0, 4, 1, 1], [1, 1, 4, 0], [1, 1, 0, 4]]
++
++def test_nested_reduction_keeps_levels_and_determinant():
++    red = twin_reduce(LUMA_NESTED)
++    assert red.nested and [len(l) for l in red.levels] == [2, 1]
++    assert reduction_det(red) == det(LUMA_NESTED) == 192
++
++def test_split_report_uses_one_simultaneous_level():
++    from divjac.invariants import invariant_factors
++    assert invariant_factors(LUMA_NESTED) == [8, 24]               # 2-rank two
++    rep = split_report(LUMA_NESTED, vertex_twins=True)
++    assert not rep["split"] and rep["nonsplit"][2] == {"K": [3, 3], "Sub+R": [1, 1, 2, 2], "Sub": [2, 2], "R": [1, 1]}
++
++def test_split_report_subgroup_can_embed_on_random_graphs():
++    import random
++    from divjac.invariants import invariant_factors
++    rng = random.Random(1); nested = 0
++    for _ in range(3000):
++        n = rng.randint(4, 7); L = [[0] * n for _ in range(n)]
++        for i in range(n):
++            for j in range(i):
++                if rng.random() < .5: L[i][j] = L[j][i] = -1; L[i][i] += 1; L[j][j] += 1
++        M = [r[1:] for r in L[1:]]
++        if det(M) == 0: continue
++        nested += twin_reduce(M).nested
++        K = invariant_factors(M); red = twin_reduce(M, max_passes=1)
++        sub = [x for B, m in red.factors for x in invariant_factors(B) * m]
++        for p in (2, 3, 5, 7): assert sum(x % p == 0 for x in sub) <= sum(x % p == 0 for x in K)
++        split_report(M, vertex_twins=True)
++    assert nested > 20                                             # the dangerous case really occurs
++
++def test_split_report_rejects_singular_and_mixed_levels():
++    with pytest.raises(ValueError): split_report([[1, -1], [-1, 1]], vertex_twins=True)
++    with pytest.raises(ValueError):
++        split_report(graphs.divisor(30), families=fibres.divisor_families(30), vertex_twins=True)
++
++def test_exact_sequence_needs_nonsingular_quotient():              # K_2: coker S = Z, Q = [0], B - W = 2
++    red = twin_reduce([[1, -1], [-1, 1]])
++    assert red.Q == [[0]] and red.factors == [([[2]], 1)] and reduction_det(red) == det([[1, -1], [-1, 1]]) == 0
++
++# --- Revision 5 theorems (Luma), exact finite checks ---
++def test_top_vertex_rank_bound():
++    from divjac.invariants import corank_p
++    for n in (60, 300, 700):
++        w = {t: len(f) for t in range(2, n + 1) if max((f := factorint(t)).values()) == 1}
++        S = lambda j, x: sum(1 for t, c in w.items() if c == j and t <= x)
++        for p, k in ((3, 2), (7, 3), (5, 4), (3, 4)):
++            b = S(k, n) - S(k, n // 2) - sum(S(j, n // 2) for j in range(1, k))
++            assert corank_p(graphs.divisor(n), p) >= b
++            if (n, p, k) == (300, 3, 2): assert b == 7
++
++def test_core_grid_mode_mod_3():
++    n = 2600; M = graphs.divisor(n); a, b, c, d = 37, 41, 43, 47   # products of one prime from each pair lie in (n/2, n]
++    v = np.zeros(len(M), dtype=np.int64)
++    for x, s in ((a, 1), (c, -1)):
++        for y, t in ((b, 1), (d, -1)):
++            assert n < 2 * x * y <= 2 * n; v[x * y - 2] = s * t
++    assert not np.any((M @ v) % 3)

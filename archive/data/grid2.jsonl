@@ -1,0 +1,6 @@
+{"kind": "coprime", "n": 2000, "size": 1999, "mode": "flint", "task": "det", "digits": 6093, "time_s": 491.192, "maxrss_MB": 227.9}
+{"kind": "coprime", "n": 2000, "size": 1999, "mode": "tf", "task": "det", "reduce_s": 12.225, "qsize": 1080, "digits": 6093, "time_s": 40.42, "maxrss_MB": 1785.8}
+{"kind": "er", "n": 2000, "size": 1999, "mode": "flint", "task": "det", "digits": 5994, "time_s": 27.884, "maxrss_MB": 228.2}
+{"kind": "er", "n": 2000, "size": 1999, "mode": "tf", "task": "det", "reduce_s": 4.152, "qsize": 1999, "digits": 5994, "time_s": 33.398, "maxrss_MB": 823.9}
+{"kind": "divisor", "n": 5000, "size": 4999, "mode": "tf", "task": "det", "reduce_s": 2.938, "qsize": 3149, "digits": 4369, "time_s": 168.267, "maxrss_MB": 759.1}
+{"kind": "hyperbola", "n": 6000, "size": 5999, "mode": "tf", "task": "det", "reduce_s": 1.992, "qsize": 151, "digits": 2048, "time_s": 2.021, "maxrss_MB": 640.4}

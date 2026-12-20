@@ -1,0 +1,14 @@
+f241e901e4f9a625527dd9ab31213543692a43caabb25c999d57d103feeb28ae  PART3_FROZEN.md
+Sun Dec  6 18:29:51 UTC 2026
+lemma tests 540 violations 0
+block identity holds: True
+m 341 r_11= 2  corank_7(G_m)= 14
+p=7* {0: 0.5, 1: 0.214, 2: 0.19, 3: 0.071, 4: 0.024}  W 0.855/0.142/0.003  min 0  FAIL=True
+p=13 {0: 0.94, 1: 0.06}  W 0.923/0.077/0.000  min 0  FAIL=False
+p=17 {0: 0.976, 1: 0.024}  W 0.941/0.059/0.000  min 0  FAIL=False
+p=19 {0: 0.869, 1: 0.119, 2: 0.012}  W 0.947/0.053/0.000  min 0  FAIL=False
+p=23 {0: 0.929, 1: 0.071}  W 0.956/0.043/0.000  min 0  FAIL=False
+p=29 {0: 0.976, 1: 0.024}  W 0.965/0.034/0.000  min 0  FAIL=False
+p=31 {0: 0.988, 1: 0.012}  W 0.968/0.032/0.000  min 0  FAIL=False
+
+[exited with code 0]

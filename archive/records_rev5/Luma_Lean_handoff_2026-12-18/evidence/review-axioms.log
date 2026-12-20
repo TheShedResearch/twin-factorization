@@ -1,0 +1,29 @@
+'ReviewRank.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivGraph.review_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivGraph.review_rank_bound_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewGrid.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewGrid.grid_bound_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivGraph.review_grid_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivGraph.review_growth_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+DivGraph.review_rank_bound_counts (p n k : ℕ) [Fact (Nat.Prime p)] (hk : 0 < k) (hpow : 2 ^ k = 1) :
+  DivGraph.reviewS n k - DivGraph.reviewS (n / 2) k - ∑ j ∈ Finset.Icc 1 (k - 1), DivGraph.reviewS n j ≤
+    DivGraph.rkp p (Twin.coker (DivGraph.Mred n))
+DivGraph.review_grid_rank.{u_1, u_2} {I : Type u_1} {α : Type u_2} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype α]
+  [DecidableEq α] (p n : ℕ) [Fact (Nat.Prime p)] (e : (I → Option α) → DivGraph.V n) (he : Function.Injective e)
+  (label : I × Option α → ℕ) (hl : Function.Injective label)
+  (hgrid : ∀ (x : I → Option α), e x ∈ DivGraph.reviewTop n (Fintype.card I))
+  (hfac : ∀ (x : I → Option α), (↑(e x)).primeFactors = Finset.image (fun a => label (a, x a)) Finset.univ)
+  (hpow : 2 ^ Fintype.card I = 1) : Fintype.card (I → α) ≤ DivGraph.rkp p (Twin.coker (DivGraph.Mred n))
+DivGraph.review_growth_conditional (p k : ℕ) [Fact (Nat.Prime p)] (hk : 0 < k) (hpow : 2 ^ k = 1)
+  (hmain :
+    Filter.Tendsto (fun n => ↑(DivGraph.reviewS n k) / DivGraph.reviewScale n k) Filter.atTop
+      (nhds (1 / ↑(k - 1).factorial)))
+  (hhalf :
+    Filter.Tendsto (fun n => ↑(DivGraph.reviewS (n / 2) k) / DivGraph.reviewScale n k) Filter.atTop
+      (nhds (1 / (2 * ↑(k - 1).factorial))))
+  (hlower :
+    Filter.Tendsto (fun n => ↑(∑ j ∈ Finset.Icc 1 (k - 1), DivGraph.reviewS n j) / DivGraph.reviewScale n k)
+      Filter.atTop (nhds 0))
+  (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (1 / (2 * ↑(k - 1).factorial) - ε) * DivGraph.reviewScale n k ≤ ↑(DivGraph.rkp p (Twin.coker (DivGraph.Mred n)))

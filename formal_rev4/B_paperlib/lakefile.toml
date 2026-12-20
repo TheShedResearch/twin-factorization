@@ -1,0 +1,11 @@
+name = "Rev4B"
+defaultTargets = ["Rev4B"]
+
+# PaperLib (google-deepmind/formal-papers), pinned to the exact commit used.
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "91adefe6461210c45db016e24d90cbff62062886"
+
+[[lean_lib]]
+name = "Rev4B"

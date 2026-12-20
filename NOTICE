@@ -1,0 +1,26 @@
+Twin factorization and the critical groups of divisibility graphs
+Copyright 2026 Randy Grosswiler
+
+This product includes software and formal proofs developed by
+Randy Grosswiler (Independent researcher, Bradenton, Florida, USA).
+
+AI contributions
+----------------
+Substantial parts of this work were produced in collaboration with AI
+systems, documented in full in the "AI contributions" section of the
+accompanying paper and in the investigation records under archive/:
+
+  - Claude Opus 5.5 (Anthropic) — structural mathematics, the Python
+    package and verification scripts, the investigation record, and the
+    originality audit.
+  - Luma (GPT 6.2, OpenAI) — adversarial review across revisions, and the
+    Lean 4 formalization modules delivered for Revision 5.
+
+Authorship follows COPE guidance: AI systems are not listed as authors,
+because they cannot take accountability for the work. The attribution
+above records contribution, which is a separate question from
+accountability, and both statements are intended to be accurate.
+
+Revision 2.1 of this work, which carried the byline "Claude Opus 5.5,
+Randy Grosswiler, Luma (GPT 6.2)", is preserved unchanged as the
+historical record.

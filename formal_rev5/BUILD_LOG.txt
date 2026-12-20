@@ -1,0 +1,673 @@
+lake build Rev4Core Rev4Core.Axioms Rev4Core.ReviewAxioms
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+mathlib e47bb54395afdff63598e17ec9949c29f2c26a0d (prebuilt cache); 2026-12-18, run by Claude
+⚠ [18376/18401] Built Rev4Core.GcdSplit (127s)
+info: Rev4Core/GcdSplit.lean:57:0: 'TwinSplit.splitOfCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18377/18401] Ran Rev4Core.GcdSplit:irArts
+⚠ [18378/18405] Built Rev4Core.ReviewRank (3.0s)
+warning: Rev4Core/ReviewRank.lean:16:0: automatically included section variable(s) unused in theorem `ReviewRank.extend_inj`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18379/18405] Ran Rev4Core.ReviewRank:irArts
+⚠ [18381/18409] Built Rev4Core.ReviewGrid (3.4s)
+warning: Rev4Core/ReviewGrid.lean:28:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ReviewGrid.lean:29:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/ReviewGrid.lean:23:0: automatically included section variable(s) unused in theorem `ReviewGrid.weight_inner`:
+  [DecidableEq I]
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rev4Core/ReviewGrid.lean:72:0: automatically included section variable(s) unused in theorem `ReviewGrid.grid_bound`:
+  [Fintype ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Rev4Core/ReviewGrid.lean:136:0: 'ReviewGrid.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewGrid.lean:137:0: 'ReviewGrid.grid_bound_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18382/18409] Ran Rev4Core.ReviewGrid:irArts
+⚠ [18383/18409] Built Rev4Core.Weighted (136s)
+warning: Rev4Core/Weighted.lean:89:85: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qM, pM, Matrix.one_apply, Fin.succ_ne_zero, Fin.succ_inj, Finset.sum_ite_eq, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:98:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Rev4Core/Weighted.lean:98:38: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:103:39: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Rev4Core/Weighted.lean:103:35: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:103:39: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:141:0: automatically included section variable(s) unused in theorem `Twin.twin_kron`:
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rev4Core/Weighted.lean:207:85: This simp argument is unused:
+  Matrix.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e2, Nform, Kmat, D, u, Matrix.one_apply, kroneckerMap_apply, Fin.succ_inj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:207:104: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Rev4Core/Weighted.lean:207:104: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:215:0: automatically included section variable(s) unused in theorem `Twin.K_reindex`:
+  [Fintype C]
+  [DecidableEq C]
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [DecidableEq C] [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rev4Core/Weighted.lean:253:98: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Rev4Core/Weighted.lean:253:94: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:253:98: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/Weighted.lean:265:5: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+
+Hint: Replace the deprecated name:
+  LinearEquiv.ofLinearM̲a̲p̲
+warning: Rev4Core/Weighted.lean:307:0: automatically included section variable(s) unused in theorem `Twin.lowerTri_exact`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rev4Core/Weighted.lean:410:9: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+
+Hint: Replace the deprecated name:
+  LinearEquiv.ofLinearM̲a̲p̲
+warning: Rev4Core/Weighted.lean:449:0: automatically included section variable(s) unused in theorem `Twin.kron_one_mulVec`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rev4Core/Weighted.lean:638:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:638:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:650:60: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Rev4Core/Weighted.lean:652:49: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+warning: Rev4Core/Weighted.lean:652:63: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Rev4Core/Weighted.lean:668:41: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:672:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:673:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:672:41: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.map_apply, Mred, Int.cast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:672:53: This simp argument is unused:
+  Int.cast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.map_apply, Mred, if_pos rfl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:756:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:759:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:763:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:764:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:767:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:767:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:773:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:759:27: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mred, Gm, fibv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:793:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:909:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:921:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:928:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:928:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:928:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:933:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:933:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:921:21: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Gm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:964:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:964:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1018:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:1021:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Weighted.lean:1027:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1027:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1031:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1031:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1036:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1021:21: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Aw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Weighted.lean:1066:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Weighted.lean:1038:43: Variable name `hsq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Rev4Core/Weighted.lean:1184:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Rev4Core/Weighted.lean:1225:0: 'DivGraph.every_prime_dvd_some_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Weighted.lean:1226:0: 'DivGraph.eventually_prime_dvd_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18384/18409] Ran Rev4Core.Weighted:irArts
+⚠ [18385/18409] Built Rev4Core.MultiTwin (3.6s)
+warning: Rev4Core/MultiTwin.lean:140:5: Variable name `hF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18386/18409] Ran Rev4Core.MultiTwin:irArts
+⚠ [18387/18409] Built Rev4Core.DivAll (2.9s)
+warning: Rev4Core/DivAll.lean:47:17: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/DivAll.lean:133:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/DivAll.lean:136:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/DivAll.lean:142:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:143:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:149:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:149:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:150:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:136:27: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mred, Gm, fibA]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/DivAll.lean:165:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:166:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/DivAll.lean:192:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18388/18409] Ran Rev4Core.DivAll:irArts
+⚠ [18389/18409] Built Rev4Core.Orbit (3.3s)
+warning: Rev4Core/Orbit.lean:62:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:62:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Orbit.lean:139:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/Orbit.lean:144:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:144:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:145:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:147:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:148:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:139:21: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Aw, hgt_fib F ht, upc_fib F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Orbit.lean:156:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:156:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:183:17: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/Orbit.lean:272:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/Orbit.lean:341:31: This simp argument is unused:
+  mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.mem_ker, hku, Mp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/Orbit.lean:342:31: This simp argument is unused:
+  mulVecLin_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.mem_ker, hone, Mp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18390/18409] Ran Rev4Core.Orbit:irArts
+⚠ [18391/18409] Built Rev4Core.PRank (2.8s)
+warning: Rev4Core/PRank.lean:36:24: `LinearMap.baseChange_eq_ltensor` has been deprecated: Use `LinearMap.baseChange_eq_lTensor` instead
+
+Hint: Replace the deprecated name:
+  LinearMap.baseChange_eq_lt̵T̲ensor
+warning: Rev4Core/PRank.lean:39:20: `LinearMap.baseChange_eq_ltensor` has been deprecated: Use `LinearMap.baseChange_eq_lTensor` instead
+
+Hint: Replace the deprecated name:
+  LinearMap.baseChange_eq_lt̵T̲ensor
+warning: Rev4Core/PRank.lean:47:22: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+⚠ [18392/18409] Ran Rev4Core.PRank:irArts
+⚠ [18393/18409] Built Rev4Core.ReviewDivisorRank (2.3s)
+warning: Rev4Core/ReviewDivisorRank.lean:83:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/ReviewDivisorRank.lean:90:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ReviewDivisorRank.lean:90:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: Rev4Core/ReviewDivisorRank.lean:157:0: 'DivGraph.review_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewDivisorRank.lean:158:0: 'DivGraph.review_rank_bound_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18394/18409] Ran Rev4Core.ReviewDivisorRank:irArts
+⚠ [18395/18409] Built Rev4Core.RankGrowth (3.7s)
+warning: Rev4Core/RankGrowth.lean:74:17: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/RankGrowth.lean:161:4: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Rev4Core/RankGrowth.lean:166:6: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18396/18409] Ran Rev4Core.RankGrowth:irArts
+⚠ [18397/18409] Built Rev4Core.ReviewGrowth (2.3s)
+info: Rev4Core/ReviewGrowth.lean:62:0: 'DivGraph.review_growth_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18398/18409] Ran Rev4Core.ReviewGrowth:irArts
+⚠ [18399/18409] Built Rev4Core.ReviewDivisorGrid (2.2s)
+warning: Rev4Core/ReviewDivisorGrid.lean:26:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ReviewDivisorGrid.lean:34:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/ReviewDivisorGrid.lean:44:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/ReviewDivisorGrid.lean:92:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/ReviewDivisorGrid.lean:34:46: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, Matrix.map_apply, Mred]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Rev4Core/ReviewDivisorGrid.lean:97:0: 'DivGraph.review_grid_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18400/18409] Ran Rev4Core.ReviewDivisorGrid:irArts
+⚠ [18401/18409] Built Rev4Core.ReviewAxioms (2.2s)
+info: Rev4Core/ReviewAxioms.lean:7:0: 'ReviewRank.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:8:0: 'DivGraph.review_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:9:0: 'DivGraph.review_rank_bound_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:10:0: 'ReviewGrid.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:11:0: 'ReviewGrid.grid_bound_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:12:0: 'DivGraph.review_grid_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:13:0: 'DivGraph.review_growth_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/ReviewAxioms.lean:15:0: DivGraph.review_rank_bound_counts (p n k : ℕ) [Fact (Nat.Prime p)] (hk : 0 < k) (hpow : 2 ^ k = 1) :
+  DivGraph.reviewS n k - DivGraph.reviewS (n / 2) k - ∑ j ∈ Finset.Icc 1 (k - 1), DivGraph.reviewS n j ≤
+    DivGraph.rkp p (Twin.coker (DivGraph.Mred n))
+info: Rev4Core/ReviewAxioms.lean:16:0: DivGraph.review_grid_rank.{u_1, u_2} {I : Type u_1} {α : Type u_2} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype α]
+  [DecidableEq α] (p n : ℕ) [Fact (Nat.Prime p)] (e : (I → Option α) → DivGraph.V n) (he : Function.Injective e)
+  (label : I × Option α → ℕ) (hl : Function.Injective label)
+  (hgrid : ∀ (x : I → Option α), e x ∈ DivGraph.reviewTop n (Fintype.card I))
+  (hfac : ∀ (x : I → Option α), (↑(e x)).primeFactors = Finset.image (fun a => label (a, x a)) Finset.univ)
+  (hpow : 2 ^ Fintype.card I = 1) : Fintype.card (I → α) ≤ DivGraph.rkp p (Twin.coker (DivGraph.Mred n))
+info: Rev4Core/ReviewAxioms.lean:17:0: DivGraph.review_growth_conditional (p k : ℕ) [Fact (Nat.Prime p)] (hk : 0 < k) (hpow : 2 ^ k = 1)
+  (hmain :
+    Filter.Tendsto (fun n => ↑(DivGraph.reviewS n k) / DivGraph.reviewScale n k) Filter.atTop
+      (nhds (1 / ↑(k - 1).factorial)))
+  (hhalf :
+    Filter.Tendsto (fun n => ↑(DivGraph.reviewS (n / 2) k) / DivGraph.reviewScale n k) Filter.atTop
+      (nhds (1 / (2 * ↑(k - 1).factorial))))
+  (hlower :
+    Filter.Tendsto (fun n => ↑(∑ j ∈ Finset.Icc 1 (k - 1), DivGraph.reviewS n j) / DivGraph.reviewScale n k)
+      Filter.atTop (nhds 0))
+  (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (1 / (2 * ↑(k - 1).factorial) - ε) * DivGraph.reviewScale n k ≤ ↑(DivGraph.rkp p (Twin.coker (DivGraph.Mred n)))
+⚠ [18402/18409] Ran Rev4Core.ReviewAxioms:irArts
+⚠ [18403/18409] Built Rev4Core.ThreeRank (14s)
+warning: Rev4Core/ThreeRank.lean:71:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Rev4Core/ThreeRank.lean:78:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ThreeRank.lean:78:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ThreeRank.lean:82:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ThreeRank.lean:71:19: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Gm, hv, deg_class1 i.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rev4Core/ThreeRank.lean:97:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rev4Core/ThreeRank.lean:116:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Rev4Core/ThreeRank.lean:144:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Rev4Core/ThreeRank.lean:252:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/ThreeRank.lean:389:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Rev4Core/ThreeRank.lean:483:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18404/18409] Ran Rev4Core.ThreeRank:irArts
+⚠ [18405/18409] Built Rev4Core (1.8s)
+⚠ [18406/18409] Ran Rev4Core:irArts
+⚠ [18408/18409] Built Rev4Core.Axioms (1.8s)
+info: Rev4Core/Axioms.lean:4:0: 'TwinSplit.exists_retraction_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:5:0: 'TwinSplit.splitOfCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:7:0: 'DivGraph.Aw_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:8:0: 'DivGraph.fibW_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:9:0: 'DivGraph.det_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:10:0: 'DivGraph.eventually_two_primes_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:11:0: 'DivGraph.exists_dvd_det_Aw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:13:0: 'DivGraph.every_prime_dvd_some_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:14:0: 'DivGraph.eventually_prime_dvd_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:16:0: 'MultiTwin.dvec_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:17:0: 'MultiTwin.forced_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:18:0: 'MultiTwin.corank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:19:0: 'MultiTwin.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:20:0: 'MultiTwin.multi_twin_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:22:0: 'DivGraph.forced_subgroup_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:23:0: 'DivGraph.corank_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:24:0: 'DivGraph.rkp_coker_eq_cork' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:25:0: 'DivGraph.rank_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:27:0: 'DivGraph.rank_ge_rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:28:0: 'DivGraph.rank_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:29:0: 'DivGraph.rank_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:31:0: 'DivGraph.cork3_Gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:32:0: 'DivGraph.rank3_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:33:0: 'DivGraph.rank3_huxley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:35:0: 'PosetOrbit.fibred_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:36:0: 'PosetOrbit.step_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:37:0: 'PosetOrbit.orbit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:38:0: 'PosetOrbit.orbit_cork' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:39:0: 'PosetOrbit.laplacian_corank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rev4Core/Axioms.lean:40:0: 'PosetOrbit.depth_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18409/18409] Ran Rev4Core.Axioms:irArts
+Build completed successfully (18409 jobs).
+
+real	4m35.148s
+user	1m4.003s
+sys	0m18.472s
+EXIT=0

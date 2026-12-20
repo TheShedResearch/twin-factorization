@@ -1,0 +1,84 @@
+{"kind": "divisor", "n": 500, "size": 499, "mode": "flint", "task": "det", "digits": 384, "time_s": 0.421, "maxrss_MB": 56.0}
+{"kind": "divisor", "n": 500, "size": 499, "mode": "tf", "task": "det", "reduce_s": 0.334, "qsize": 361, "digits": 384, "time_s": 0.483, "maxrss_MB": 90.2}
+{"kind": "divisor", "n": 500, "size": 499, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.077, "maxrss_MB": 48.5}
+{"kind": "divisor", "n": 500, "size": 499, "mode": "tf", "task": "rank", "reduce_s": 0.369, "qsize": 361, "corank": 0, "exact": true, "time_s": 0.402, "maxrss_MB": 86.3}
+{"kind": "divisor", "n": 2000, "size": 1999, "mode": "flint", "task": "det", "digits": 1674, "time_s": 68.32, "maxrss_MB": 227.4}
+{"kind": "divisor", "n": 2000, "size": 1999, "mode": "tf", "task": "det", "reduce_s": 0.496, "qsize": 1311, "digits": 1674, "time_s": 7.394, "maxrss_MB": 207.4}
+{"kind": "divisor", "n": 2000, "size": 1999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 1.638, "maxrss_MB": 146.7}
+{"kind": "divisor", "n": 2000, "size": 1999, "mode": "tf", "task": "rank", "reduce_s": 0.57, "qsize": 1311, "corank": 0, "exact": true, "time_s": 1.087, "maxrss_MB": 174.5}
+{"kind": "divisor", "n": 3000, "size": 2999, "mode": "flint", "task": "det", "digits": 2562, "time_s": 314.205, "maxrss_MB": 456.8}
+{"kind": "divisor", "n": 3000, "size": 2999, "mode": "tf", "task": "det", "reduce_s": 1.636, "qsize": 1934, "digits": 2562, "time_s": 31.96, "maxrss_MB": 356.1}
+{"kind": "divisor", "n": 3000, "size": 2999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 5.961, "maxrss_MB": 276.9}
+{"kind": "divisor", "n": 3000, "size": 2999, "mode": "tf", "task": "rank", "reduce_s": 1.603, "qsize": 1934, "corank": 0, "exact": true, "time_s": 3.673, "maxrss_MB": 284.6}
+{"kind": "coprime", "n": 500, "size": 499, "mode": "flint", "task": "det", "digits": 1220, "time_s": 2.077, "maxrss_MB": 56.4}
+{"kind": "coprime", "n": 500, "size": 499, "mode": "tf", "task": "det", "reduce_s": 0.486, "qsize": 264, "digits": 1220, "time_s": 0.643, "maxrss_MB": 121.8}
+{"kind": "coprime", "n": 500, "size": 499, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.066, "maxrss_MB": 48.7}
+{"kind": "coprime", "n": 500, "size": 499, "mode": "tf", "task": "rank", "reduce_s": 0.498, "qsize": 264, "corank": 0, "exact": true, "time_s": 0.514, "maxrss_MB": 120.2}
+{"kind": "coprime", "n": 1000, "size": 999, "mode": "flint", "task": "det", "digits": 2744, "time_s": 35.331, "maxrss_MB": 90.6}
+{"kind": "coprime", "n": 1000, "size": 999, "mode": "tf", "task": "det", "reduce_s": 1.835, "qsize": 535, "digits": 2744, "time_s": 3.989, "maxrss_MB": 431.6}
+{"kind": "coprime", "n": 1000, "size": 999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.26, "maxrss_MB": 68.4}
+{"kind": "coprime", "n": 1000, "size": 999, "mode": "tf", "task": "rank", "reduce_s": 2.01, "qsize": 535, "corank": 0, "exact": true, "time_s": 2.091, "maxrss_MB": 431.6}
+Traceback (most recent call last):
+  File "/home/claude/v/bench1.py", line 11, in <module>
+    if task=='det': d=flint.fmpz_mat(M.tolist()).det(); out['digits']=len(str(abs(int(d))))
+                                                                          ~~~^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+{"spec":"coprime 2000","mode":"flint","task":"det","timeout":true}
+Traceback (most recent call last):
+  File "/home/claude/v/bench1.py", line 19, in <module>
+    out['digits']=len(str(abs(int(d))))
+                      ~~~^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+{"spec":"coprime 2000","mode":"tf","task":"det","timeout":true}
+{"kind": "coprime", "n": 2000, "size": 1999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 1.866, "maxrss_MB": 146.6}
+{"kind": "coprime", "n": 2000, "size": 1999, "mode": "tf", "task": "rank", "reduce_s": 11.947, "qsize": 1080, "corank": 0, "exact": true, "time_s": 12.283, "maxrss_MB": 1785.7}
+{"kind": "hyperbola", "n": 500, "size": 499, "mode": "flint", "task": "det", "digits": 166, "time_s": 0.472, "maxrss_MB": 56.6}
+{"kind": "hyperbola", "n": 500, "size": 499, "mode": "tf", "task": "det", "reduce_s": 0.03, "qsize": 41, "digits": 166, "time_s": 0.031, "maxrss_MB": 50.7}
+{"kind": "hyperbola", "n": 500, "size": 499, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.075, "maxrss_MB": 48.8}
+{"kind": "hyperbola", "n": 500, "size": 499, "mode": "tf", "task": "rank", "reduce_s": 0.036, "qsize": 41, "corank": 0, "exact": true, "time_s": 0.037, "maxrss_MB": 49.2}
+{"kind": "hyperbola", "n": 1000, "size": 999, "mode": "flint", "task": "det", "digits": 337, "time_s": 6.611, "maxrss_MB": 90.7}
+{"kind": "hyperbola", "n": 1000, "size": 999, "mode": "tf", "task": "det", "reduce_s": 0.072, "qsize": 60, "digits": 337, "time_s": 0.074, "maxrss_MB": 64.7}
+{"kind": "hyperbola", "n": 1000, "size": 999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.282, "maxrss_MB": 68.3}
+{"kind": "hyperbola", "n": 1000, "size": 999, "mode": "tf", "task": "rank", "reduce_s": 0.091, "qsize": 60, "corank": 0, "exact": true, "time_s": 0.092, "maxrss_MB": 63.4}
+{"kind": "hyperbola", "n": 2000, "size": 1999, "mode": "flint", "task": "det", "digits": 679, "time_s": 93.61, "maxrss_MB": 227.9}
+{"kind": "hyperbola", "n": 2000, "size": 1999, "mode": "tf", "task": "det", "reduce_s": 0.336, "qsize": 86, "digits": 679, "time_s": 0.343, "maxrss_MB": 118.1}
+{"kind": "hyperbola", "n": 2000, "size": 1999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 1.649, "maxrss_MB": 146.5}
+{"kind": "hyperbola", "n": 2000, "size": 1999, "mode": "tf", "task": "rank", "reduce_s": 0.316, "qsize": 86, "corank": 0, "exact": true, "time_s": 0.319, "maxrss_MB": 116.4}
+{"kind": "hyperbola", "n": 3000, "size": 2999, "mode": "flint", "task": "det", "digits": 1021, "time_s": 409.143, "maxrss_MB": 456.8}
+{"kind": "hyperbola", "n": 3000, "size": 2999, "mode": "tf", "task": "det", "reduce_s": 0.628, "qsize": 106, "digits": 1021, "time_s": 0.636, "maxrss_MB": 202.9}
+{"kind": "hyperbola", "n": 3000, "size": 2999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 5.206, "maxrss_MB": 277.1}
+{"kind": "hyperbola", "n": 3000, "size": 2999, "mode": "tf", "task": "rank", "reduce_s": 0.554, "qsize": 106, "corank": 0, "exact": true, "time_s": 0.555, "maxrss_MB": 201.2}
+{"kind": "er", "n": 500, "size": 499, "mode": "flint", "task": "det", "digits": 1194, "time_s": 0.343, "maxrss_MB": 60.1}
+{"kind": "er", "n": 500, "size": 499, "mode": "tf", "task": "det", "reduce_s": 0.175, "qsize": 499, "digits": 1194, "time_s": 0.513, "maxrss_MB": 93.5}
+{"kind": "er", "n": 500, "size": 499, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.073, "maxrss_MB": 52.5}
+{"kind": "er", "n": 500, "size": 499, "mode": "tf", "task": "rank", "reduce_s": 0.194, "qsize": 499, "corank": 0, "exact": true, "time_s": 0.267, "maxrss_MB": 93.3}
+{"kind": "er", "n": 1000, "size": 999, "mode": "flint", "task": "det", "digits": 2694, "time_s": 2.544, "maxrss_MB": 93.2}
+{"kind": "er", "n": 1000, "size": 999, "mode": "tf", "task": "det", "reduce_s": 0.649, "qsize": 999, "digits": 2694, "time_s": 3.924, "maxrss_MB": 272.4}
+{"kind": "er", "n": 1000, "size": 999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.402, "maxrss_MB": 72.2}
+{"kind": "er", "n": 1000, "size": 999, "mode": "tf", "task": "rank", "reduce_s": 0.693, "qsize": 999, "corank": 0, "exact": true, "time_s": 0.977, "maxrss_MB": 272.7}
+Traceback (most recent call last):
+  File "/home/claude/v/bench1.py", line 11, in <module>
+    if task=='det': d=flint.fmpz_mat(M.tolist()).det(); out['digits']=len(str(abs(int(d))))
+                                                                          ~~~^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+{"spec":"er 2000","mode":"flint","task":"det","timeout":true}
+Traceback (most recent call last):
+  File "/home/claude/v/bench1.py", line 19, in <module>
+    out['digits']=len(str(abs(int(d))))
+                      ~~~^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+{"spec":"er 2000","mode":"tf","task":"det","timeout":true}
+{"kind": "er", "n": 2000, "size": 1999, "mode": "flint", "task": "rank", "corank": 0, "time_s": 1.461, "maxrss_MB": 150.5}
+{"kind": "er", "n": 2000, "size": 1999, "mode": "tf", "task": "rank", "reduce_s": 3.301, "qsize": 1999, "corank": 0, "exact": true, "time_s": 5.3, "maxrss_MB": 823.7}
+{"kind": "sg", "n": 5, "size": 365, "mode": "flint", "task": "det", "digits": 166, "time_s": 0.272, "maxrss_MB": 85.0}
+{"kind": "sg", "n": 5, "size": 365, "mode": "tf", "task": "det", "reduce_s": 0.008, "qsize": 365, "digits": 166, "time_s": 0.281, "maxrss_MB": 86.9}
+{"kind": "sg", "n": 5, "size": 365, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.024, "maxrss_MB": 80.4}
+{"kind": "sg", "n": 5, "size": 365, "mode": "tf", "task": "rank", "reduce_s": 0.008, "qsize": 365, "corank": 0, "exact": true, "time_s": 0.03, "maxrss_MB": 82.3}
+{"kind": "sg", "n": 6, "size": 1094, "mode": "flint", "task": "det", "digits": 498, "time_s": 16.531, "maxrss_MB": 132.6}
+{"kind": "sg", "n": 6, "size": 1094, "mode": "tf", "task": "det", "reduce_s": 0.091, "qsize": 1094, "digits": 498, "time_s": 15.591, "maxrss_MB": 145.8}
+{"kind": "sg", "n": 6, "size": 1094, "mode": "flint", "task": "rank", "corank": 0, "time_s": 0.738, "maxrss_MB": 112.7}
+{"kind": "sg", "n": 6, "size": 1094, "mode": "tf", "task": "rank", "reduce_s": 0.081, "qsize": 1094, "corank": 0, "exact": true, "time_s": 0.419, "maxrss_MB": 124.8}
+{"spec":"sg 7","mode":"flint","task":"det","timeout":true}
+{"spec":"sg 7","mode":"tf","task":"det","timeout":true}
+{"kind": "sg", "n": 7, "size": 3281, "mode": "flint", "task": "rank", "corank": 0, "time_s": 6.288, "maxrss_MB": 358.4}
+{"kind": "sg", "n": 7, "size": 3281, "mode": "tf", "task": "rank", "reduce_s": 0.702, "qsize": 3281, "corank": 0, "exact": true, "time_s": 9.254, "maxrss_MB": 446.4}

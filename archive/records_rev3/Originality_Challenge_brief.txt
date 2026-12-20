@@ -1,0 +1,131 @@
+# Independent Mathematical Originality Challenge
+
+**Research package:** review_candidate_rev2_1.zip
+
+**Paper:** Twin Factorization and Mersenne Torsion in Jacobians of Divisibility Graphs
+
+## Objective
+
+Conduct an extensive, adversarial investigation into the originality of the supplied research.
+
+Your primary objective is to **disprove the originality claims wherever possible**.
+
+Assume that someone may already have discovered these results using different terminology, notation, mathematical frameworks or computational methods.
+
+You are not defending the paper, its authors or your own previous contributions. You are attempting to establish the truth.
+
+## 1. Establish the investigation targets
+
+Independently extract every substantive mathematical and computational contribution from the frozen paper.
+
+Include, but do not limit yourself to:
+
+- Twin-block factorization and its exact sequence.
+- Factorization with mutually coupled twins.
+- Extension splitting criteria.
+- Prime-swap symmetry in divisor graphs.
+- Forced subgroups of arithmetic graph Jacobians.
+- Poset renormalization lemma.
+- Orbit criterion and Mersenne torsion.
+- Eventual divisibility by every prime.
+- Asymptotic torsion-rank growth.
+- Power-of-two modes.
+- Generalization to other arithmetic systems.
+- TwinReduce and its computational methodology.
+
+Evaluate each contribution independently. Do not treat the paper as either entirely original or entirely derivative.
+
+## 2. Conduct a deep literature investigation
+
+Search relevant mathematical literature, including historical research, recent publications, preprints, dissertations, conference proceedings and software repositories.
+
+Use resources such as:
+
+- MathSciNet
+- zbMATH Open
+- arXiv
+- Google Scholar
+- Semantic Scholar
+- MathOverflow
+- OEIS
+- GitHub
+- University research repositories
+
+Explore related disciplines, including algebraic graph theory, computational algebra, number theory, arithmetic dynamics, representation theory, spectral graph theory and matrix decomposition.
+
+Search for mathematical equivalence rather than merely matching terminology.
+
+Follow references backward to earlier publications and forward to subsequent developments. Repeat this process until additional searches predominantly return previously examined literature.
+
+Do not impose an arbitrary small search budget.
+
+## 3. Attempt to break the originality claims
+
+For every potentially equivalent result:
+
+- Obtain and examine the actual mathematical statement and proof whenever accessible.
+- Translate its notation into the notation of the supplied paper.
+- Determine whether it establishes the same result.
+- Determine whether our result is a special case or straightforward corollary.
+- Determine whether our result genuinely extends the existing work.
+- Investigate whether an equivalent computational algorithm already exists.
+- Distinguish mathematical originality from implementation improvements.
+
+Finding a theorem with a similar title is insufficient. Demonstrate the mathematical relationship.
+
+A result published under different terminology is equally valid evidence against originality.
+
+## 4. Challenge mathematical correctness
+
+Although originality is the primary objective, report any mathematical errors, missing assumptions, invalid generalizations, misleading claims or software defects encountered during the investigation.
+
+Do not silently repair them.
+
+## 5. Classify each contribution
+
+Assign one of the following classifications:
+
+- **A — Previously established:** An equivalent result already exists.
+- **B — Direct consequence:** The result follows straightforwardly from established mathematics.
+- **C — Novel application:** Established mathematics applied in an apparently new setting.
+- **D — Novel extension:** A meaningful extension of an established result.
+- **E — Potentially original:** No equivalent result identified after extensive investigation.
+- **U — Unresolved:** Insufficient evidence or inaccessible literature.
+
+Classification E does not establish absolute originality.
+
+## 6. Produce an auditable investigation report
+
+For each contribution, provide:
+
+- Exact theorem or contribution being investigated.
+- Classification.
+- Closest known prior research.
+- Authors, publication dates, DOI or stable links.
+- Relevant theorem numbers and page references.
+- Mathematical comparison.
+- Confidence in the classification.
+- Remaining uncertainties.
+
+Also preserve a search ledger documenting search terms, databases, papers examined, citation trails and inaccessible resources.
+
+Never fabricate references or claim to have examined materials you could not access.
+
+## 7. Final verdict
+
+Identify:
+
+- The strongest evidence against the paper's originality.
+- The weakest mathematical contribution.
+- The strongest surviving candidate for genuine originality.
+- Whether the paper retains meaningful academic value after removing previously established results.
+- Whether the software offers any independently valuable contribution.
+- What should be removed, revised or retained before professional submission.
+
+Work independently. Do not consult the other investigator's findings before completing your initial report.
+
+Do not modify the frozen research package.
+
+**Success is measured by the quality of the evidence, not by how much of the paper survives.**
+
+Truth over comfort. Question everything.

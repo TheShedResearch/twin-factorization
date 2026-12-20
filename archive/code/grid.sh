@@ -1,0 +1,2 @@
+for spec in "divisor 500" "divisor 2000" "divisor 3000" "coprime 500" "coprime 1000" "coprime 2000" "hyperbola 500" "hyperbola 1000" "hyperbola 2000" "hyperbola 3000" "er 500" "er 1000" "er 2000" "sg 5" "sg 6" "sg 7"; do
+ for task in det rank; do for m in flint tf; do timeout 900 python3 bench1.py $spec $m $task || echo "{\"spec\":\"$spec\",\"mode\":\"$m\",\"task\":\"$task\",\"timeout\":true}"; done; done; done

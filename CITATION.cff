@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Twin factorization and the critical groups of divisibility graphs"
+abstract: >-
+  Research package for the paper "Twin factorization and the critical groups
+  of divisibility graphs": manuscript, a tested Python package (divjac), Lean 4
+  formalizations, the complete investigation record including negative results
+  and a pre-registration ledger, and raw computational data.
+
+  AI contributions. Substantial parts of this work were produced in
+  collaboration with Claude Opus 5.5 (Anthropic) and Luma (GPT 6.2, OpenAI);
+  see the NOTICE file and the paper's "AI contributions" section for the
+  breakdown. Authorship follows COPE guidance, under which AI systems are not
+  listed as authors because they cannot take accountability for the work.
+  Citation File Format 1.2.0 has no field for non-author contributors, which
+  is why this attribution appears in the abstract.
+type: software
+authors:
+  - family-names: Grosswiler
+    given-names: Randy
+    affiliation: "Independent researcher"
+    city: Bradenton
+    region: Florida
+    country: US
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+version: "Revision 6"
+date-released: "2026-12-19"
+keywords:
+  - critical group
+  - sandpile group
+  - divisibility graph
+  - divisor graph
+  - twin vertices
+  - graph Laplacian
+  - Lean 4
+  - formal verification
