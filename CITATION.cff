@@ -26,7 +26,7 @@ authors:
     region: Florida
     country: US
 license: Apache-2.0
-version: "Revision 6"
+version: "v6.0.1"
 date-released: "2026-12-20"
 keywords:
   - critical group
@@ -38,4 +38,16 @@ keywords:
   - Lean 4
   - formal verification
 repository-code: "https://github.com/TheShedResearch/twin-factorization"
-url: "https://github.com/TheShedResearch/twin-factorization"
+url: "https://doi.org/10.5281/zenodo.25439374"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25439374
+    description: >-
+      Concept DOI. Always resolves to the most recent version of this
+      research package. Cite this when referring to the work in general.
+  - type: doi
+    value: 10.5281/zenodo.25439375
+    description: >-
+      Version DOI for v6.0.1 (Revision 6, frozen 2026-12-19). Cite this
+      when reproducibility against an exact snapshot matters.
+doi: "10.5281/zenodo.25439375"
