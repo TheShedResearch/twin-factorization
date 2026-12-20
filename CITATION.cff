@@ -36,3 +36,5 @@ keywords:
   - graph Laplacian
   - Lean 4
   - formal verification
+repository-code: "https://github.com/TheShedResearch/twin-factorization"
+url: "https://github.com/TheShedResearch/twin-factorization"
