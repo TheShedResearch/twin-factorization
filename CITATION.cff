@@ -14,6 +14,9 @@ abstract: >-
   listed as authors because they cannot take accountability for the work.
   Citation File Format 1.2.0 has no field for non-author contributors, which
   is why this attribution appears in the abstract.
+  
+  Software is licensed under Apache-2.0; manuscript and documentation
+  are licensed under CC-BY-4.0. See LICENSING.md for details.
 type: software
 authors:
   - family-names: Grosswiler
@@ -22,11 +25,9 @@ authors:
     city: Bradenton
     region: Florida
     country: US
-license:
-  - Apache-2.0
-  - CC-BY-4.0
+license: Apache-2.0
 version: "Revision 6"
-date-released: "2026-12-19"
+date-released: "2026-12-20"
 keywords:
   - critical group
   - sandpile group
