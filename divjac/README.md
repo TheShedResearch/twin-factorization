@@ -31,6 +31,9 @@ Companion software to *Twin factorization and the critical groups of divisibilit
 ## Limits
 Pure-Python reduction: up to ~8x FLINT's memory on dense graphs. Block twins must be supplied (automatic detection only for vertex twins).
 
+The `split` command is defined only for the divisor graph (prime-fibre families); for other graphs it exits with a
+message. Call `splitting.split_report` with explicit families or `vertex_twins=True` instead.
+
 Group reports (`split_report`) use one simultaneous level of twins and need a nonsingular matrix. Nested passes of
 `twin_reduce` are valid for determinants; their kernels form a filtration, not a direct sum (`Reduction.levels`).
 Supplied block families must be uncoupled (W = 0). Coupled blocks are covered by the theorem but not by this code.

@@ -1,6 +1,6 @@
 [project]
 name = "divjac"
-version = "1.1.0"  # code frozen with Revision 5; Revision 6 extends scripts/reproduce.py only
+version = "1.1.1"  # Revision 6.1: split CLI refuses graphs without a twin-family policy
 description = "Twin factorization and Mersenne torsion for Jacobians (sandpile groups) of divisibility graphs"
 requires-python = ">=3.10"
 dependencies = ["numpy", "sympy", "python-flint>=0.6"]

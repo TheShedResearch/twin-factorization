@@ -24,6 +24,13 @@ def main():
     elif a.command == "ranks":
         out["ranks"] = {p: corank_p(M, p) for p in map(int, a.primes.split(","))}
     else:
+        if fam is None:
+            # Revision 6.1: only the divisor graph has a defined twin-family policy (prime fibres, one level).
+            # Without families, split_report would compare the group with itself and report a vacuous split.
+            raise SystemExit(f"divjac split: not supported for graph '{a.graph}'. The split command is defined only "
+                             "for 'divisor', where the twin families are the prime fibres of Theorem 4.2. "
+                             "For other graphs call splitting.split_report with explicit families or vertex_twins=True.")
         r = split_report(M, families=fam); out.update({k: r[k] for k in ("split", "gcd")})
+        out["families"] = "divisor prime fibres (one simultaneous level)"; out["family_count"] = len(fam)
     out["seconds"] = round(time.time() - t, 3); print(json.dumps(out))
 if __name__ == "__main__": main()

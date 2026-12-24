@@ -1,5 +1,5 @@
 # Research package — Twin factorization and the critical groups of divisibility graphs
-# REVISION 6 — FROZEN REVIEW CANDIDATE (2026-12-19). Start with FREEZE_REVISION_6.md. Earlier revisions are frozen separately. Revisions 2, 2.1, 3 and 4 are frozen separately.
+# REVISION 6.1 — FROZEN CORRECTIONS RELEASE (2026-12-23). Start with FREEZE_REVISION_6_1.md. Revision 6 itself: FREEZE_REVISION_6.md and Zenodo version 6.0.1, unchanged. Earlier revisions are frozen separately. Revisions 2, 2.1, 3 and 4 are frozen separately.
 
 paper/      divjac.pdf (18 pp.) and LaTeX source: theorems with proofs, computation, negative results, pre-registration ledger
 divjac/     tested Python package (pip install -e divjac; pytest -q divjac/tests), CLI, splitting survey script + data
@@ -49,11 +49,16 @@ Benchmarks:  archive/code/bench1.py, grid.sh, grid2.sh (hours; results in archiv
 - All closures: propext, Classical.choice, Quot.sound only. No PaperLib megatheorem axioms.
 - archive/records_rev4/: Luma's three Rev 4 reviews (verbatim), the formal-papers investigation record, paper diff.
 
+## Revision 6.1 (December 2026, after Luma's adversarial review of Revision 6, run on GPT 6.3 Astra)
+- Corrections only; no theorem added, removed or changed; theorem numbers unchanged. Errata (x)-(xiii) in the paper.
+- divjac 1.1.1: `python -m divjac split` refuses graphs other than the divisor graph (it used to report a vacuous split).
+- archive/records_rev6_1/: the review, change notes and exact diffs.
+
 ## For reviewers (start here)
 1. paper/divjac.pdf (18 pp.). Verification scope: the "formal verification" remark in Section 3 (theorem numbers in the sections below are those of the revision they describe); the human-review
    checklist is at the end of the AI contributions section.
 2. formal/ (Rev 3 project) and formal_rev4/A_mathlib_core: `lake exe cache get && lake build`.
    formal_rev4/B_paperlib: `lake build Rev4B Rev4B.Axioms` (fetches formal-papers at the pinned commit; long build).
    Each has BUILD_LOG.txt, lake-manifest.json and AXIOMS.txt.
-3. divjac/: `pip install -e . && pytest -q tests` (34 tests). Scripts reproduce every computational claim.
+3. divjac/: `pip install -e . && pytest -q tests` (41 tests). Scripts reproduce every computational claim.
 4. archive/: investigation records, originality audits (records_rev3/), Rev 4 records, pre-registration ledger, raw data.

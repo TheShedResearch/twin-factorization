@@ -10,7 +10,8 @@ abstract: >-
   AI contributions. Substantial parts of this work were produced in
   collaboration with Claude Opus 5.5 (Anthropic) and Luma (GPT 6.2, OpenAI);
   see the NOTICE file and the paper's "AI contributions" section for the
-  breakdown. Authorship follows COPE guidance, under which AI systems are not
+  breakdown. The Revision 6.1 corrections follow an adversarial review of
+  Revision 6 by Luma on GPT 6.3 Astra (OpenAI). Authorship follows COPE guidance, under which AI systems are not
   listed as authors because they cannot take accountability for the work.
   Citation File Format 1.2.0 has no field for non-author contributors, which
   is why this attribution appears in the abstract.
@@ -26,8 +27,8 @@ authors:
     region: Florida
     country: US
 license: Apache-2.0
-version: "v6.0.1"
-date-released: "2026-12-20"
+version: "v6.1.0"
+date-released: "2026-12-23"
 keywords:
   - critical group
   - sandpile group
@@ -48,6 +49,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25439375
     description: >-
-      Version DOI for v6.0.1 (Revision 6, frozen 2026-12-19). Cite this
-      when reproducibility against an exact snapshot matters.
-doi: "10.5281/zenodo.25439375"
+      Version DOI for v6.0.1 (Revision 6, frozen 2026-12-19). Preserved
+      unchanged; Revision 6.1 corrects it (see the errata in the paper).
+doi: "10.5281/zenodo.25439374"

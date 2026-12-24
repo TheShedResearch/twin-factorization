@@ -1,0 +1,88 @@
+diff -ru -x __pycache__ rev6/divjac/README.md divjac/README.md
+--- rev6/divjac/README.md	2026-12-23 20:08:08.301381386 -0500
++++ divjac/README.md	2026-12-23 20:30:35.515004506 -0500
+@@ -31,6 +31,9 @@
+ ## Limits
+ Pure-Python reduction: up to ~8x FLINT's memory on dense graphs. Block twins must be supplied (automatic detection only for vertex twins).
+ 
++The `split` command is defined only for the divisor graph (prime-fibre families); for other graphs it exits with a
++message. Call `splitting.split_report` with explicit families or `vertex_twins=True` instead.
++
+ Group reports (`split_report`) use one simultaneous level of twins and need a nonsingular matrix. Nested passes of
+ `twin_reduce` are valid for determinants; their kernels form a filtration, not a direct sum (`Reduction.levels`).
+ Supplied block families must be uncoupled (W = 0). Coupled blocks are covered by the theorem but not by this code.
+diff -ru -x __pycache__ rev6/divjac/divjac/__init__.py divjac/divjac/__init__.py
+--- rev6/divjac/divjac/__init__.py	2026-12-23 20:08:08.301567258 -0500
++++ divjac/divjac/__init__.py	2026-12-23 20:26:34.829956130 -0500
+@@ -2,10 +2,11 @@
+ 
+ Main entry points
+   graphs      reduced Laplacians of divisor, polynomial, Gaussian-ideal, coprime, hyperbola, random, Sierpinski graphs
+-  fibres      prime-fibre twin families, gadget matrices G_m = A_m^(1), the weighted family A_P^(w)
++  fibres      prime-fibre twin families, gadget matrices G_m = A_weighted(m, 1), which is A_m^(2) in
++              the paper's weight notation, and the weighted family A_P^(w)
+   twinreduce  TwinReduce (theorems T-F, T-F'): exact extension 0 -> (+)coker(B-W)^(r-1) -> coker S -> coker Q -> 0
+   invariants  determinant, p-rank, invariant factors (FLINT)
+   splitting   exact splitting test (Miyata) and the gcd criterion
+ """
+-__version__ = "1.1.0"
++__version__ = "1.1.1"
+ from .twinreduce import twin_reduce, Reduction
+diff -ru -x __pycache__ rev6/divjac/divjac/__main__.py divjac/divjac/__main__.py
+--- rev6/divjac/divjac/__main__.py	2026-12-23 20:08:08.301601379 -0500
++++ divjac/divjac/__main__.py	2026-12-23 20:26:34.829825326 -0500
+@@ -24,6 +24,13 @@
+     elif a.command == "ranks":
+         out["ranks"] = {p: corank_p(M, p) for p in map(int, a.primes.split(","))}
+     else:
++        if fam is None:
++            # Revision 6.1: only the divisor graph has a defined twin-family policy (prime fibres, one level).
++            # Without families, split_report would compare the group with itself and report a vacuous split.
++            raise SystemExit(f"divjac split: not supported for graph '{a.graph}'. The split command is defined only "
++                             "for 'divisor', where the twin families are the prime fibres of Theorem 4.2. "
++                             "For other graphs call splitting.split_report with explicit families or vertex_twins=True.")
+         r = split_report(M, families=fam); out.update({k: r[k] for k in ("split", "gcd")})
++        out["families"] = "divisor prime fibres (one simultaneous level)"; out["family_count"] = len(fam)
+     out["seconds"] = round(time.time() - t, 3); print(json.dumps(out))
+ if __name__ == "__main__": main()
+diff -ru -x __pycache__ rev6/divjac/pyproject.toml divjac/pyproject.toml
+--- rev6/divjac/pyproject.toml	2026-12-23 20:08:08.301601379 -0500
++++ divjac/pyproject.toml	2026-12-23 20:26:34.830024952 -0500
+@@ -1,6 +1,6 @@
+ [project]
+ name = "divjac"
+-version = "1.1.0"  # code frozen with Revision 5; Revision 6 extends scripts/reproduce.py only
++version = "1.1.1"  # Revision 6.1: split CLI refuses graphs without a twin-family policy
+ description = "Twin factorization and Mersenne torsion for Jacobians (sandpile groups) of divisibility graphs"
+ requires-python = ">=3.10"
+ dependencies = ["numpy", "sympy", "python-flint>=0.6"]
+diff -ru -x __pycache__ rev6/divjac/tests/test_divjac.py divjac/tests/test_divjac.py
+--- rev6/divjac/tests/test_divjac.py	2026-12-23 20:08:08.301859675 -0500
++++ divjac/tests/test_divjac.py	2026-12-23 20:29:49.025668751 -0500
+@@ -242,3 +242,26 @@
+         for y, t in ((b, 1), (d, -1)):
+             assert n < 2 * x * y <= 2 * n; v[x * y - 2] = s * t
+     assert not np.any((M @ v) % 3)
++
++
++# Revision 6.1 regression (found by Luma, run on GPT 6.3 Astra, in her review of Revision 6).
++# The split CLI used to return split=true, gcd=1 for graphs without a twin-family policy, a vacuous comparison.
++import subprocess, sys, json, pathlib
++_ROOT = pathlib.Path(__file__).resolve().parents[1]
++
++@pytest.mark.parametrize("graph,n", [("coprime", 4), ("hyperbola", 8), ("gaussian", 10), ("er", 12), ("sierpinski", 2)])
++def test_split_cli_refuses_graphs_without_family_policy(graph, n):
++    r = subprocess.run([sys.executable, "-B", "-m", "divjac", "split", graph, str(n)], cwd=_ROOT, capture_output=True, text=True)
++    assert r.returncode != 0 and "not supported" in r.stderr and "Traceback" not in r.stderr and not r.stdout.strip()
++
++def test_split_cli_divisor_54_unchanged():
++    r = subprocess.run([sys.executable, "-B", "-m", "divjac", "split", "divisor", "54"], cwd=_ROOT, capture_output=True, text=True)
++    d = json.loads(r.stdout)
++    assert r.returncode == 0 and d["split"] is False and int(d["gcd"]) == 880 and d["family_count"] > 0
++
++def test_coprime4_nonsplit_by_hand():
++    # M = [[2,-1,0],[-1,3,-1],[0,-1,2]]: coker M = Z/8, Sub = Z/2 (open twins 2,4), R = coker [[3,-1],[-2,2]] = Z/4.
++    M = graphs.coprime(4)
++    assert elementary_divisors(M)[-1] == 8 and abs(det(M)) == 8
++    rep = split_report(M, vertex_twins=True)
++    assert rep["split"] is False and rep["gcd"] == 2

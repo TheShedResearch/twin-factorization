@@ -242,3 +242,26 @@ def test_core_grid_mode_mod_3():
         for y, t in ((b, 1), (d, -1)):
             assert n < 2 * x * y <= 2 * n; v[x * y - 2] = s * t
     assert not np.any((M @ v) % 3)
+
+
+# Revision 6.1 regression (found by Luma, run on GPT 6.3 Astra, in her review of Revision 6).
+# The split CLI used to return split=true, gcd=1 for graphs without a twin-family policy, a vacuous comparison.
+import subprocess, sys, json, pathlib
+_ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+@pytest.mark.parametrize("graph,n", [("coprime", 4), ("hyperbola", 8), ("gaussian", 10), ("er", 12), ("sierpinski", 2)])
+def test_split_cli_refuses_graphs_without_family_policy(graph, n):
+    r = subprocess.run([sys.executable, "-B", "-m", "divjac", "split", graph, str(n)], cwd=_ROOT, capture_output=True, text=True)
+    assert r.returncode != 0 and "not supported" in r.stderr and "Traceback" not in r.stderr and not r.stdout.strip()
+
+def test_split_cli_divisor_54_unchanged():
+    r = subprocess.run([sys.executable, "-B", "-m", "divjac", "split", "divisor", "54"], cwd=_ROOT, capture_output=True, text=True)
+    d = json.loads(r.stdout)
+    assert r.returncode == 0 and d["split"] is False and int(d["gcd"]) == 880 and d["family_count"] > 0
+
+def test_coprime4_nonsplit_by_hand():
+    # M = [[2,-1,0],[-1,3,-1],[0,-1,2]]: coker M = Z/8, Sub = Z/2 (open twins 2,4), R = coker [[3,-1],[-2,2]] = Z/4.
+    M = graphs.coprime(4)
+    assert elementary_divisors(M)[-1] == 8 and abs(det(M)) == 8
+    rep = split_report(M, vertex_twins=True)
+    assert rep["split"] is False and rep["gcd"] == 2
