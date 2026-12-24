@@ -43,12 +43,11 @@ url: "https://doi.org/10.5281/zenodo.25439374"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25439374
-    description: >-
-      Concept DOI. Always resolves to the most recent version of this
-      research package. Cite this when referring to the work in general.
+    description: Concept DOI for all versions.
   - type: doi
     value: 10.5281/zenodo.25439375
-    description: >-
-      Version DOI for v6.0.1 (Revision 6, frozen 2026-12-19). Preserved
-      unchanged; Revision 6.1 corrects it (see the errata in the paper).
-doi: "10.5281/zenodo.25439374"
+    description: Original frozen Revision 6 (v6.0.1).
+  - type: doi
+    value: 10.5281/zenodo.25586252
+    description: Corrected Revision 6.1 (v6.1.0).
+doi: "10.5281/zenodo.25586252"
